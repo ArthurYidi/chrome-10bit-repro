@@ -1,5 +1,7 @@
 # Header blur, elliptical corners or SVG clipping give 10-bit HEVC video a green tint in Chrome on macOS
 
+[Chromium issue 601226466](https://issues.chromium.org/issues/601226466)
+
 ## Steps to reproduce
 
 1. Open one of the demos below in desktop Chrome on a Mac with HEVC support.
