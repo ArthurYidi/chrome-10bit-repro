@@ -1,4 +1,4 @@
-# Chrome on macOS: 10-bit HEVC grays turn green when CSS changes
+# 10-bit HEVC video develops a green tint with backdrop-filter or elliptical border-radius on macOS
 
 Open either page in desktop Chrome with HEVC support. No build or server required.
 
