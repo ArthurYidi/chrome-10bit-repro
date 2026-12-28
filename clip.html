@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG clipping tints 10-bit HEVC in Chrome on macOS</title>
+<style>
+  body { margin: 0; background: #000; color: #eee; font: 16px/1.5 system-ui; }
+  body:has(#clip:checked) video { clip-path: url(#rounded); }
+  label { display: block; cursor: pointer; }
+  label, main { max-width: 760px; margin: auto; padding: 20px; }
+  input { width: 18px; height: 18px; vertical-align: middle; margin: 0 8px 0 0; }
+  h1 { font-size: 24px; margin: 0; }
+  p { margin: 8px 0 20px; }
+  figure { display: grid; grid-template-columns: 1fr min(79%, 600px); align-items: center; margin: 0; }
+  video { display: block; width: 100%; aspect-ratio: 600 / 160; }
+  small { display: block; color: #bbb; }
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+  <defs>
+    <clipPath id="rounded" clipPathUnits="objectBoundingBox">
+      <rect width="1" height="1" rx="0.03" ry="0.1"/>
+    </clipPath>
+  </defs>
+</svg>
+<label><input type="checkbox" id="clip">Apply <code>clip-path: url(#rounded)</code> to both videos</label>
+<main>
+  <h1>SVG clipping tints 10-bit HEVC in Chrome on macOS</h1>
+  <p>Check and uncheck the box while watching the middle gray patches where the videos meet.</p>
+  <figure>
+    <figcaption>10-bit HEVC<small>Main 10</small></figcaption>
+    <video src="10.mp4" muted playsinline preload="auto"></video>
+  </figure>
+  <figure>
+    <figcaption>8-bit HEVC<small>Main (control)</small></figcaption>
+    <video src="8.mp4" muted playsinline preload="auto"></video>
+  </figure>
+  <p>Both patches should stay gray. In Chrome 159, the upper patch shifted from <code>#1A1A1A</code> to <code>#181A18</code>. The lower patch stayed <code>#1A1A1A</code>.</p>
+</main>
+</html>

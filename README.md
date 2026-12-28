@@ -1,13 +1,16 @@
-# Header blur or elliptical corners give 10-bit HEVC video a green tint in Chrome on macOS
+# Header blur, elliptical corners or SVG clipping give 10-bit HEVC video a green tint in Chrome on macOS
 
 ## Steps to reproduce
 
-1. Open the [header blur demo](https://arthuryidi.github.io/chrome-10bit-repro/) in desktop Chrome on a Mac with HEVC support.
-2. Compare the middle gray patches where the two videos meet. The top video is 10-bit HEVC. The bottom video is an 8-bit control.
-3. Check the box to apply `backdrop-filter: blur(8px)` to the sticky header. Leave the page at the top so the header stays clear of both videos.
-4. Uncheck the box and watch the top patch.
+1. Open one of the demos below in desktop Chrome on a Mac with HEVC support.
+2. Compare the middle gray patches where the videos meet. The top video is 10-bit HEVC. The bottom video is an 8-bit control.
+3. Check and uncheck the box while watching the top patch.
 
-To reproduce the same shift without a header, open the [elliptical corners demo](https://arthuryidi.github.io/chrome-10bit-repro/corners.html). Check and uncheck the box to apply and remove `border-radius: 16px / 15px` on both videos.
+Each demo changes one CSS property.
+
+- [Header blur](https://arthuryidi.github.io/chrome-10bit-repro/) applies `backdrop-filter: blur(8px)` to a sticky header. Stay at the top of the page so the header stays clear of the videos.
+- [Elliptical corners](https://arthuryidi.github.io/chrome-10bit-repro/corners.html) applies `border-radius: 16px / 15px` to both videos.
+- [SVG clipping](https://arthuryidi.github.io/chrome-10bit-repro/clip.html) applies `clip-path: url(#rounded)` to both videos. The SVG contains one rounded rectangle.
 
 ## Expected result
 
@@ -15,7 +18,7 @@ The middle patches should match and stay neutral gray in both states.
 
 ## Actual result
 
-Either CSS change gives the 10-bit patch a slight green tint. Clearing the checkbox restores neutral gray. The 8-bit patch stays gray throughout.
+Each CSS change gives the 10-bit patch a slight green tint. Clearing the checkbox restores neutral gray. The 8-bit patch stays gray throughout.
 
 | Middle patch | Checkbox off | Checkbox on |
 | --- | --- | --- |
@@ -30,10 +33,10 @@ These values are rounded RGB averages from native macOS screenshots. With a circ
 - macOS 26.6.1 on Apple M2 Pro
 - ANGLE Metal renderer, 2× display scale
 
-Safari 26.6 on the same Mac kept both middle patches at `#1A1A1A` (rounded mean) with each effect on and off. Chromium and Chrome Canary remain untested.
+Safari 26.6 on the same Mac kept both middle patches at `#1A1A1A` (rounded mean) in the header blur and elliptical corner tests. Chromium and Chrome Canary remain untested.
 
 ## Test files
 
-Both pages use [10.mp4](10.mp4) and [8.mp4](8.mp4). Each clip contains 24 identical frames with neutral chroma. Each 10-bit limited-range YCbCr sample is four times the corresponding 8-bit value.
+All three pages use [10.mp4](10.mp4) and [8.mp4](8.mp4). Each clip contains 24 identical frames with neutral chroma. Each 10-bit limited-range YCbCr sample is four times the corresponding 8-bit value.
 
 [Generate the clips or check a calibration screenshot](tools/README.md)
