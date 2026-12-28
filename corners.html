@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chrome on macOS · Elliptical corners tint 10-bit HEVC</title>
+<title>Elliptical corners tint 10-bit HEVC in Chrome on macOS</title>
 <style>
   body { margin: 0; background: #000; color: #eee; font: 16px/1.5 system-ui; }
   body:has(#corners:checked) video { border-radius: 16px / 15px; }
@@ -15,20 +15,18 @@
   video { display: block; width: 100%; aspect-ratio: 600 / 160; }
   small { display: block; color: #bbb; }
 </style>
-<label><input type="checkbox" id="corners">Apply <code>border-radius: 16px / 15px</code></label>
+<label><input type="checkbox" id="corners">Apply <code>border-radius: 16px / 15px</code> to both videos</label>
 <main>
   <h1>Elliptical corners tint 10-bit HEVC in Chrome on macOS</h1>
-  <p>Toggle rounded corners. Watch the middle column where the two videos meet.</p>
+  <p>Check and uncheck the box while watching the middle gray patches where the videos meet.</p>
   <figure>
     <figcaption>10-bit HEVC<small>Main 10</small></figcaption>
     <video src="10.mp4" muted playsinline preload="auto"></video>
   </figure>
   <figure>
-    <figcaption>8-bit HEVC<small>Main · control</small></figcaption>
+    <figcaption>8-bit HEVC<small>Main (control)</small></figcaption>
     <video src="8.mp4" muted playsinline preload="auto"></video>
   </figure>
-  <p><strong>Expected</strong> Both rows stay neutral gray.<br>
-     <strong>Observed in Chrome 159</strong> The upper middle patch turns slightly green
-     (<code>#1A1A1A → #181A18</code>). The lower patch stays gray.</p>
+  <p>Both patches should stay gray. In Chrome 159, the upper patch shifted from <code>#1A1A1A</code> to <code>#181A18</code>. The lower patch stayed <code>#1A1A1A</code>.</p>
 </main>
 </html>

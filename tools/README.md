@@ -1,28 +1,26 @@
-# Optional verification tools
+# Generate test clips and check screenshots
 
-Run these commands from the repository root. To regenerate the two comparison clips,
-run `sh tools/generate.sh` with FFmpeg and 10-bit libx265 support.
+Run the commands from the repository root. Clip generation requires FFmpeg with 10-bit libx265 support. The screenshot checker requires Python 3 and ImageMagick 7.
 
-## Portrait calibration clip
+## Regenerate the comparison videos
 
-Use `verify-10bit.mp4` as the source in the player under test. This two-second
-loop uses the original playback format (804 × 1748, 60 fps, HEVC Main 10 level 4.1, Display P3).
-Two white bars locate four gray bands. A moving tick below the bands indicates playback.
+Run `sh tools/generate.sh` to recreate `10.mp4` and `8.mp4` for both demos.
 
-Capture one fully visible player in a native, unscaled PNG with controls hidden.
-On macOS, use a window screenshot. Browser automation screenshots may use a
-different compositing path. Run with Python 3 and ImageMagick 7:
+## Check a player's gray levels
 
-```sh
-python3 tools/verify.py --check screenshot.png
-```
+1. Load `tools/verify-10bit.mp4` in the player. A moving tick below the four gray bands shows that the clip is playing.
+2. Hide the controls. Keep the whole player visible, including both white bars the checker uses to locate the bands.
+3. On macOS, take a window screenshot and save it as `screenshot.png` at its original size. Browser automation can change how Chrome composites video.
+4. Run `python3 tools/verify.py --check screenshot.png`.
 
-Exit 0 means all bands passed. A missing pattern or a failed band returns a
-nonzero exit status. The checker compares averaged RGB channels on a 0–255 scale.
-The maximum channel spread is 0.5 and the absolute brightness tolerance is 0.6,
-allowing rounding to the nearest integer. These thresholds assume an SDR capture
-with the sRGB transfer function. The targets use limited-range 10-bit luma codes
-116, 126, 152 and 504 with Cb = Cr = 512.
+The checker exits with status `0` if all four bands pass. It returns a nonzero status if a band fails or it can't locate the pattern.
 
-To regenerate this clip separately, run `python3 tools/verify.py --generate` with
-FFmpeg and 10-bit libx265 support.
+## How the checker scores each band
+
+The checker averages each RGB channel on a scale of 0 to 255. The highest and lowest channel averages must differ by at most 0.5. The mean brightness must fall within 0.6 of the target to allow for rounding to the nearest integer.
+
+These tolerances assume an SDR screenshot with the sRGB transfer function. The four bands use limited-range 10-bit luma values of 116, 126, 152 and 504. Both chroma channels stay at 512.
+
+## Regenerate the calibration video
+
+Run `python3 tools/verify.py --generate` to recreate the two-second loop. It uses HEVC Main 10 Level 4.1 and Display P3 at 804 × 1748 pixels and 60&nbsp;fps.
