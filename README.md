@@ -25,7 +25,9 @@ Each CSS change gives the 10-bit patch a slight green tint. Clearing the checkbo
 | 10-bit HEVC | `#1A1A1A` | `#181A18` |
 | 8-bit HEVC | `#1A1A1A` | `#1A1A1A` |
 
-These values are rounded RGB averages from native macOS screenshots. With a circular radius of `16px`, the 10-bit patch stayed gray. Reducing only the vertical radius to `15px` reproduced the tint.
+These values are rounded RGB averages from native macOS screenshots.
+
+In the corners demo, `border-radius: 16px` makes each corner circular. The 10-bit patch stayed gray. With `border-radius: 16px / 15px`, each corner has a horizontal radius of 16 px and a vertical radius of 15 px. The 10-bit patch turned slightly green.
 
 ## Test environment
 
