@@ -16,9 +16,11 @@ Open either page in desktop Chrome with HEVC support. No build or server require
 | 10-bit HEVC | #1A1A1A | #181A18 |
 | 8-bit HEVC | #1A1A1A | #1A1A1A |
 
-**Measure** — Click **Pick screen color**, then select the middle patch. Repeat for the other row. The EyeDropper API reads one displayed pixel at a time. Dithering can vary individual samples by one level. The table uses rounded area averages. Browser automation screenshots may show the tint even with the checkbox cleared.
+**Measure both rows** — Keep one comparison fully visible. Click **Measure both rows** and choose **Entire Screen**, or paste a native screenshot directly into the page. The script locates the two middle patches and reports averaged RGB and hex values. Capture stops after one measurement. Processing stays in the tab.
 
-The two pages share `10.mp4`, `8.mp4` and the optional picker `sample.js`. Both clips contain 24 identical frames. The 10-bit limited-range YCbCr samples are exactly four times the 8-bit samples, with neutral chroma throughout. Regenerate with `sh generate.sh` using FFmpeg with libx265.
+A screen capture can itself change the compositing path. Use a pasted macOS screenshot to cross-check unexpected results. On macOS, Control–Shift–Command–4 lets you copy a region containing both videos. Press Command–V in the page.
+
+The two pages share `10.mp4`, `8.mp4` and the optional measurement script `sample.js`. Both clips contain 24 identical frames. The 10-bit limited-range YCbCr samples are exactly four times the 8-bit samples, with neutral chroma throughout. Regenerate with `sh generate.sh` using FFmpeg with libx265.
 
 <details>
 <summary>Separate calibration clip and automated screenshot check</summary>
