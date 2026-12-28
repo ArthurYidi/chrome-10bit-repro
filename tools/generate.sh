@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+cd "$(dirname "$0")/.."
 
 # Three limited-range luma values. Scale all planes by four for Main 10.
 for bits in 8 10; do
