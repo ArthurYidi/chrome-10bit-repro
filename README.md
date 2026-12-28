@@ -27,8 +27,6 @@ Each CSS change gives the 10-bit patch a slight green tint. Clearing the checkbo
 
 These values are rounded RGB averages from native macOS screenshots.
 
-In the corners demo, `border-radius: 16px` makes each corner circular. The 10-bit patch stayed gray. With `border-radius: 16px / 15px`, each corner has a horizontal radius of 16 px and a vertical radius of 15 px. The 10-bit patch turned slightly green.
-
 ## Test environment
 
 - Google Chrome 159.0.8154.113 (stable)
