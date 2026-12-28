@@ -2,69 +2,41 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEVC color test · Header blur and rounded corners</title>
+<title>Chrome on macOS · Header blur tints 10-bit HEVC</title>
 <style>
-  :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; }
-  body { margin: 0; background: #202020; color: #fafafa; }
-  main, .controls { width: min(92%, 1224px); margin: auto; }
-  main { padding-block: 1.5rem; }
+  body { margin: 0; background: #202020; color: #eee; font: 16px/1.5 system-ui; }
   header { position: sticky; top: 0; z-index: 1; background: rgb(8 9 10 / 94%); }
-  header:has(#blur:checked) { backdrop-filter: blur(8px); }
-  .controls { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1rem; }
-  h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.04em; margin: 0; }
-  p { color: #ccc; margin: .4rem 0; }
-  label { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; }
-  input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: #a6ceff; }
-  section { border-top: 1px solid #494949; padding: 1.2rem 0 1.6rem; }
-  h2 { margin: 0 0 .7rem; font-size: 1.2rem; }
-  small { font-size: .9rem; color: #bbb; font-weight: 400; margin-left: .5rem; }
-  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-  figure { margin: 0; }
-  figcaption { margin-bottom: .5rem; color: #ddd; font-size: .92rem; }
+  header:has(:checked) { backdrop-filter: blur(8px); }
+  label { display: block; cursor: pointer; }
+  label, main { max-width: 760px; margin: auto; padding: 20px; }
+  input { width: 18px; height: 18px; vertical-align: middle; margin: 0 8px 0 0; }
+  h1 { font-size: 24px; margin: 0; }
+  p { margin: 8px 0 20px; }
+  figure { display: grid; grid-template-columns: 1fr min(79%, 600px); align-items: center; margin: 0; }
   video { display: block; width: 100%; aspect-ratio: 600 / 160; }
-  body:has(#corners:checked) .test video { border-radius: 14.76% / 6.79%; }
-  .test figcaption::after { content: "Square corners"; }
-  body:has(#corners:checked) .test figcaption::after { content: "Rounded corners"; }
-  @media (max-width: 680px) {
-    .pair { grid-template-columns: 1fr; gap: .8rem; }
-    main { margin: 1.2rem auto; }
-  }
+  small { display: block; color: #bbb; }
+  button { font: inherit; padding: 4px 12px; cursor: pointer; }
+  output { margin-left: 8px; font-family: monospace; }
 </style>
 <header>
-  <div class="controls">
-    <label><input id="blur" type="checkbox"> Blur behind the sticky header</label>
-    <label><input id="corners" type="checkbox"> Round the second video in each pair</label>
-  </div>
+  <label><input type="checkbox" id="blur">Enable header blur <code>backdrop-filter: blur(8px)</code></label>
 </header>
 <main>
-  <h1>Do the grays stay neutral?</h1>
-  <p>Toggle header blur and watch the middle gray patch in both 10-bit videos. Then turn blur off and try rounded corners.</p>
-  <section>
-    <h2>10-bit HEVC <small>Main 10</small></h2>
-    <div class="pair">
-      <figure>
-        <figcaption>Square corners</figcaption>
-        <video src="10.mp4" muted playsinline preload="auto"></video>
-      </figure>
-      <figure class="test">
-        <figcaption></figcaption>
-        <video src="10.mp4" muted playsinline preload="auto"></video>
-      </figure>
-    </div>
-  </section>
-  <section>
-    <h2>8-bit HEVC <small>Main · Control</small></h2>
-    <div class="pair">
-      <figure>
-        <figcaption>Square corners</figcaption>
-        <video src="8.mp4" muted playsinline preload="auto"></video>
-      </figure>
-      <figure class="test">
-        <figcaption></figcaption>
-        <video src="8.mp4" muted playsinline preload="auto"></video>
-      </figure>
-    </div>
-  </section>
-  <p>Each pair plays the same file twice. The gray patches should match across all four videos.</p>
+  <h1>Header blur tints 10-bit HEVC in Chrome on macOS</h1>
+  <p>Toggle header blur. Watch the middle column where the two videos meet.</p>
+  <figure>
+    <figcaption>10-bit HEVC<small>Main 10</small></figcaption>
+    <video src="10.mp4" muted playsinline preload="auto"></video>
+  </figure>
+  <figure>
+    <figcaption>8-bit HEVC<small>Main · control</small></figcaption>
+    <video src="8.mp4" muted playsinline preload="auto"></video>
+  </figure>
+  <p><strong>Expected</strong> Both rows stay neutral gray.<br>
+     <strong>Observed in Chrome 159</strong> The upper middle patch turns slightly green
+     (<code>#1A1A1A → #181A18</code>). The lower patch stays gray.</p>
+  <button type="button">Pick screen color</button>
+  <output aria-live="polite">Click a patch to read its RGB value.</output>
 </main>
+<script src="sample.js"></script>
 </html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome on macOS · Rounded corners tint 10-bit HEVC</title>
+<style>
+  body { margin: 0; background: #202020; color: #eee; font: 16px/1.5 system-ui; }
+  body:has(#corners:checked) video { border-radius: 14.76% / 6.79%; }
+  label { display: block; cursor: pointer; }
+  label, main { max-width: 760px; margin: auto; padding: 20px; }
+  input { width: 18px; height: 18px; vertical-align: middle; margin: 0 8px 0 0; }
+  h1 { font-size: 24px; margin: 0; }
+  p { margin: 8px 0 20px; }
+  figure { display: grid; grid-template-columns: 1fr min(79%, 600px); align-items: center; margin: 0; }
+  video { display: block; width: 100%; aspect-ratio: 600 / 160; }
+  small { display: block; color: #bbb; }
+  button { font: inherit; padding: 4px 12px; cursor: pointer; }
+  output { margin-left: 8px; font-family: monospace; }
+</style>
+<label><input type="checkbox" id="corners">Round video corners <code>border-radius: 14.76% / 6.79%</code></label>
+<main>
+  <h1>Rounded corners tint 10-bit HEVC in Chrome on macOS</h1>
+  <p>Toggle rounded corners. Watch the middle column where the two videos meet.</p>
+  <figure>
+    <figcaption>10-bit HEVC<small>Main 10</small></figcaption>
+    <video src="10.mp4" muted playsinline preload="auto"></video>
+  </figure>
+  <figure>
+    <figcaption>8-bit HEVC<small>Main · control</small></figcaption>
+    <video src="8.mp4" muted playsinline preload="auto"></video>
+  </figure>
+  <p><strong>Expected</strong> Both rows stay neutral gray.<br>
+     <strong>Observed in Chrome 159</strong> The upper middle patch turns slightly green
+     (<code>#1A1A1A → #181A18</code>). The lower patch stays gray.</p>
+  <button type="button">Pick screen color</button>
+  <output aria-live="polite">Click a patch to read its RGB value.</output>
+</main>
+<script src="sample.js"></script>
+</html>
