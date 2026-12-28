@@ -1,9 +1,9 @@
 # 10-bit HEVC video develops a green tint with backdrop-filter or elliptical border-radius on macOS
 
-Open either page in desktop Chrome with HEVC support. No build or server required.
+Open either live demo in desktop Chrome with HEVC support.
 
-- [Header blur](index.html) toggles `backdrop-filter: blur(8px)` on a sticky header above two square videos.
-- [Rounded corners](corners.html) toggles `border-radius: 16px / 15px` on both videos. This page has no header.
+- [Header blur](https://arthuryidi.github.io/chrome-10bit-repro/) toggles `backdrop-filter: blur(8px)` on a sticky header above two square videos.
+- [Rounded corners](https://arthuryidi.github.io/chrome-10bit-repro/corners.html) toggles `border-radius: 16px / 15px` on both videos. This page has no header.
 
 **Reproduce** — Toggle the single checkbox. Compare the middle patches where the two rows meet.
 
