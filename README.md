@@ -3,7 +3,7 @@
 Open either page in desktop Chrome with HEVC support. No build or server required.
 
 - [Header blur](index.html) toggles `backdrop-filter: blur(8px)` on a sticky header above two square videos.
-- [Rounded corners](corners.html) toggles `border-radius` on both videos. This page has no header.
+- [Rounded corners](corners.html) toggles `border-radius: 16px / 15px` on both videos. This page has no header.
 
 **Reproduce** — Toggle the single checkbox. Compare the middle patches where the two rows meet.
 
@@ -15,6 +15,8 @@ Open either page in desktop Chrome with HEVC support. No build or server require
 | --- | --- | --- |
 | 10-bit HEVC | #1A1A1A | #181A18 |
 | 8-bit HEVC | #1A1A1A | #1A1A1A |
+
+**Radius control** — A circular `16px` radius kept the middle patch neutral. Changing only the vertical radius to `15px` reproduced the tint.
 
 The two pages share `10.mp4` and `8.mp4`. Both clips contain 24 identical frames. The 10-bit limited-range YCbCr samples are exactly four times the 8-bit samples, with neutral chroma throughout. Regenerate with `sh generate.sh` using FFmpeg with libx265.
 

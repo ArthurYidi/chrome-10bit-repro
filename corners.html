@@ -2,10 +2,10 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chrome on macOS · Rounded corners tint 10-bit HEVC</title>
+<title>Chrome on macOS · Elliptical corners tint 10-bit HEVC</title>
 <style>
   body { margin: 0; background: #202020; color: #eee; font: 16px/1.5 system-ui; }
-  body:has(#corners:checked) video { border-radius: 16px; }
+  body:has(#corners:checked) video { border-radius: 16px / 15px; }
   label { display: block; cursor: pointer; }
   label, main { max-width: 760px; margin: auto; padding: 20px; }
   input { width: 18px; height: 18px; vertical-align: middle; margin: 0 8px 0 0; }
@@ -15,9 +15,9 @@
   video { display: block; width: 100%; aspect-ratio: 600 / 160; }
   small { display: block; color: #bbb; }
 </style>
-<label><input type="checkbox" id="corners">Apply <code>border-radius: 16px</code></label>
+<label><input type="checkbox" id="corners">Apply <code>border-radius: 16px / 15px</code></label>
 <main>
-  <h1>Rounded corners tint 10-bit HEVC in Chrome on macOS</h1>
+  <h1>Elliptical corners tint 10-bit HEVC in Chrome on macOS</h1>
   <p>Toggle rounded corners. Watch the middle column where the two videos meet.</p>
   <figure>
     <figcaption>10-bit HEVC<small>Main 10</small></figcaption>
