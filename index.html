@@ -15,8 +15,6 @@
   figure { display: grid; grid-template-columns: 1fr min(79%, 600px); align-items: center; margin: 0; }
   video { display: block; width: 100%; aspect-ratio: 600 / 160; }
   small { display: block; color: #bbb; }
-  button { font: inherit; padding: 4px 12px; cursor: pointer; }
-  output { display: block; margin-top: 8px; white-space: pre-wrap; font-family: monospace; }
 </style>
 <header>
   <label><input type="checkbox" id="blur">Enable header blur <code>backdrop-filter: blur(8px)</code></label>
@@ -35,9 +33,5 @@
   <p><strong>Expected</strong> Both rows stay neutral gray.<br>
      <strong>Observed in Chrome 159</strong> The upper middle patch turns slightly green
      (<code>#1A1A1A → #181A18</code>). The lower patch stays gray.</p>
-  <button type="button">Measure both rows</button>
-  <small>Choose Entire Screen or paste a screenshot. Measurements stay in this tab.</small>
-  <output aria-live="polite"></output>
 </main>
-<script src="sample.js"></script>
 </html>
