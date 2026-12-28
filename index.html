@@ -1,16 +1,61 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
-<title>HEVC neutral grays with and without border-radius</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEVC color test · Rounded video corners</title>
 <style>
-  body { margin: 24px; background: #222; color: white; font: 16px/40px system-ui; }
-  video { display: block; width: 600px; height: 160px; }
-  .rounded { border-radius: 14.76% / 6.79%; }
+  :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; }
+  body { margin: 0; background: #202020; color: #fafafa; }
+  main { width: min(92%, 1224px); margin: 5vh auto; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.04em; margin: 0; }
+  p { color: #ccc; margin: .4rem 0; }
+  label { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; margin: 1rem 0; }
+  input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: #a6ceff; }
+  section { border-top: 1px solid #494949; padding: 1.2rem 0 1.6rem; }
+  h2 { margin: 0 0 .7rem; font-size: 1.2rem; }
+  small { font-size: .9rem; color: #bbb; font-weight: 400; margin-left: .5rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: .5rem; color: #ddd; font-size: .92rem; }
+  video { display: block; width: 100%; aspect-ratio: 600 / 160; }
+  main:has(input:checked) .test video { border-radius: 14.76% / 6.79%; }
+  .test figcaption::after { content: "Square corners"; }
+  main:has(input:checked) .test figcaption::after { content: "Rounded corners"; }
+  @media (max-width: 680px) {
+    .pair { grid-template-columns: 1fr; gap: .8rem; }
+    main { margin: 1.2rem auto; }
+  }
 </style>
-10-bit HEVC · square corners
-<video src="10.mp4" muted playsinline preload="auto"></video>
-10-bit HEVC · rounded corners
-<video class="rounded" src="10.mp4" muted playsinline preload="auto"></video>
-8-bit HEVC · square corners
-<video src="8.mp4" muted playsinline preload="auto"></video>
-8-bit HEVC · rounded corners
-<video class="rounded" src="8.mp4" muted playsinline preload="auto"></video>
+<main>
+  <h1>Do rounded corners change video color?</h1>
+  <p>Watch the middle gray patch in the 10-bit pair as you toggle the corners. Both patches should stay the same color.</p>
+  <label><input type="checkbox" checked> Round the corners of the second video in each pair</label>
+  <section>
+    <h2>10-bit HEVC <small>Main 10</small></h2>
+    <div class="pair">
+      <figure>
+        <figcaption>Square corners</figcaption>
+        <video src="10.mp4" muted playsinline preload="auto"></video>
+      </figure>
+      <figure class="test">
+        <figcaption></figcaption>
+        <video src="10.mp4" muted playsinline preload="auto"></video>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>8-bit HEVC <small>Main · Control</small></h2>
+    <div class="pair">
+      <figure>
+        <figcaption>Square corners</figcaption>
+        <video src="8.mp4" muted playsinline preload="auto"></video>
+      </figure>
+      <figure class="test">
+        <figcaption></figcaption>
+        <video src="8.mp4" muted playsinline preload="auto"></video>
+      </figure>
+    </div>
+  </section>
+  <p>Each pair uses the same file twice. Only the CSS <code>border-radius</code> changes.</p>
+</main>
+</html>

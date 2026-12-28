@@ -3,9 +3,9 @@
 ## Steps to reproduce
 
 1. Open `index.html` in desktop Chrome on macOS with HEVC playback support at 100% zoom.
-2. Compare the first two rows. Both display the same frame of `10.mp4`. Only the second video has `border-radius: 14.76% / 6.79%`. The last two rows repeat the comparison with `8.mp4`.
-3. Toggle the rounded video's `border-radius` declaration in DevTools. Check whether the center of each patch changes color.
-4. Capture a macOS screenshot of the page. Average a small area inside each patch to account for dithering. Patch centers in CSS pixels relative to the viewport at scroll position zero are x = 124, 324, 524 and y = 144, 344, 544, 744. Multiply by the device pixel ratio for a viewport-only screenshot.
+2. Compare the middle gray patches in the 10-bit pair. Both videos use `10.mp4`. The second has `border-radius: 14.76% / 6.79%`.
+3. Clear and recheck the checkbox. Watch for a green tint in the second video when the corners are rounded. Repeat with the 8-bit control pair.
+4. For a numerical comparison, take a macOS screenshot. Average a small area at the center of each video to account for dithering.
 
 ## Expected
 
