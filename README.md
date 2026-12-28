@@ -1,25 +1,30 @@
-# Chrome on macOS renders neutral HEVC Main 10 grays with a green tint
+# Chrome on macOS: border-radius changes neutral grays in 10-bit HEVC video
 
 ## Steps to reproduce
 
-1. On a machine with HEVC Main and Main 10 playback support, run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory.
-2. Open http://127.0.0.1:8000/ in Chrome at 100% zoom. Both video elements display a static first frame.
-3. Capture a PNG screenshot and sample the center of each patch. At device scale factor 1, use x = 124, 324, 524 and y = 144 (8-bit) or 344 (10-bit).
+1. Open `index.html` in desktop Chrome on macOS with HEVC playback support at 100% zoom.
+2. Compare the first two rows. Both display the same frame of `10.mp4`. Only the second video has `border-radius: 14.76% / 6.79%`. The last two rows repeat the comparison with `8.mp4`.
+3. Toggle the rounded video's `border-radius` declaration in DevTools. Check whether the center of each patch changes color.
+4. Capture a macOS screenshot of the page. Average a small area inside each patch to account for dithering. Patch centers in CSS pixels relative to the viewport at scroll position zero are x = 124, 324, 524 and y = 144, 344, 544, 744. Multiply by the device pixel ratio for a viewport-only screenshot.
 
 ## Expected
 
-Both rows should show neutral grays with equal R, G and B values.
+Rounding the corners should leave interior colors unchanged. All three patches should remain neutral gray.
 
-## Observed
+## Desktop observation
 
-Chrome for Testing 159.0.8154.112, headless, macOS 26.6.1 on Apple Silicon, 648 × 448 CSS pixels, device scale factor 1. The green channel is 1–2 levels higher in the 10-bit row.
+In Chrome on macOS 26.6.1 (Apple Silicon), the original 10-bit video showed an average RGB of (25.64, 25.65, 25.66) with square corners and (24, 26, 24) with rounded corners in the same flat gray area. The page here uses synthetic patches to isolate that CSS change. The desktop result for this reduced case still needs confirmation.
 
-| HEVC profile | Left | Middle | Right |
+## Headless comparison
+
+Headless Chrome for Testing 159.0.8154.112 on the same Mac showed the green shift in **both** 10-bit rows. Use desktop Chrome to investigate the effect of toggling the radius.
+
+| Headless Chrome | Left | Middle | Right |
 | --- | --- | --- | --- |
-| Main (8-bit) | #0F0F0F | #1A1A1A | #808080 |
-| Main 10 (10-bit) | #0E0F0E | #181A18 | #7E807E |
+| 10-bit, square and rounded | #0E0F0E | #181A18 | #7E807E |
+| 8-bit, square and rounded | #0F0F0F | #1A1A1A | #808080 |
 
-![Chrome screenshot showing three gray patches at each bit depth](chrome159.png)
+[Headless Chrome screenshot](chrome159.png)
 
 ## Test inputs
 

@@ -1,11 +1,16 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>HEVC neutral gray comparison</title>
+<title>HEVC neutral grays with and without border-radius</title>
 <style>
   body { margin: 24px; background: #222; color: white; font: 16px/40px system-ui; }
-  video { display: block; }
+  video { display: block; width: 600px; height: 160px; }
+  .rounded { border-radius: 14.76% / 6.79%; }
 </style>
-8-bit HEVC · Main
-<video src="8.mp4" muted playsinline preload="auto"></video>
-10-bit HEVC · Main 10
+10-bit HEVC · square corners
 <video src="10.mp4" muted playsinline preload="auto"></video>
+10-bit HEVC · rounded corners
+<video class="rounded" src="10.mp4" muted playsinline preload="auto"></video>
+8-bit HEVC · square corners
+<video src="8.mp4" muted playsinline preload="auto"></video>
+8-bit HEVC · rounded corners
+<video class="rounded" src="8.mp4" muted playsinline preload="auto"></video>
