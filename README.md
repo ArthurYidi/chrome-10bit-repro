@@ -30,7 +30,7 @@ These values are rounded RGB averages from native macOS screenshots. With a circ
 - macOS 26.6.1 on Apple M2 Pro
 - ANGLE Metal renderer, 2× display scale
 
-Safari 26.6 kept the patches neutral in an earlier rounded-corner test. The header blur case remains unverified in Safari. The Chrome measurements above are from stable. Chromium and Chrome Canary remain untested.
+Safari 26.6 on the same Mac kept both middle patches at `#1A1A1A` (rounded mean) with each effect on and off. Chromium and Chrome Canary remain untested.
 
 ## Test files
 
